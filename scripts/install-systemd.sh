@@ -10,6 +10,11 @@ chmod +x "$SCRIPTS_DIR/watch-triggers.sh"
 
 cp "$SCRIPTS_DIR/systemd/claude-autostart.service" /etc/systemd/system/
 cp "$SCRIPTS_DIR/systemd/tg-bridge.service" /etc/systemd/system/
+# apt/needrestart не должен перезапускать живой чат. Каталог есть на Ubuntu.
+if [ -d /etc/needrestart/conf.d ]; then
+  cp "$SCRIPTS_DIR/systemd/needrestart-claude-autostart.conf" \
+    /etc/needrestart/conf.d/claude-autostart.conf
+fi
 
 systemctl daemon-reload
 systemctl enable --now claude-autostart.service

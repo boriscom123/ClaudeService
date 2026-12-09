@@ -8,6 +8,9 @@ Type=oneshot
 User=boris
 ExecStart=/home/boris/projects/ClaudeService/scripts/start-claude.sh
 RemainAfterExit=yes
+# tmux и модель остаются после выхода скрипта. control-group (значение
+# по умолчанию) при systemctl restart убивает их вместе со службой.
+KillMode=process
 
 [Install]
 WantedBy=multi-user.target

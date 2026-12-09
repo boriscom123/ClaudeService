@@ -396,8 +396,14 @@ scripts/reboot-vps.sh: source projects.sh; сначала tg-send.sh уведо�
 
 - scripts/systemd/claude-autostart.service и scripts/systemd/tg-bridge.service — как ШАБЛОНЫ с
   плейсхолдерами __USER__ и __CSDIR__ (каталог установки).
-  claude-autostart: oneshot, RemainAfterExit=yes, After network+docker, User=__USER__,
-    ExecStart=__CSDIR__/scripts/start-claude.sh, WantedBy multi-user.target.
+  claude-autostart: oneshot, RemainAfterExit=yes, KillMode=process, After network+docker,
+    User=__USER__, ExecStart=__CSDIR__/scripts/start-claude.sh, WantedBy multi-user.target.
+    KillMode=process обязателен: tmux и модель остаются в cgroup после выхода скрипта,
+    и control-group при рестарте службы убивает чат.
+  Рядом положи scripts/systemd/needrestart-claude-autostart.conf: он дописывает
+    `$nrconf{override_rc}->{qr(^claude-autostart\.service$)} = 0`, чтобы apt/needrestart
+    не перезапускал эту службу. install-systemd.sh копирует его в
+    /etc/needrestart/conf.d/claude-autostart.conf, если каталог есть.
   tg-bridge: Type=simple, After docker + claude-autostart, User=__USER__,
     EnvironmentFile=__CSDIR__/.env, ExecStart=__CSDIR__/scripts/watch-triggers.sh,
     Restart=always RestartSec=5, вывод в journal, WantedBy multi-user.target.

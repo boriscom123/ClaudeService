@@ -84,7 +84,7 @@ tmux-сессия называется `agent`, в ней одно окно `mai
 | `scripts/tg-ask.sh` | вопрос с inline-кнопками вариантов |
 | `scripts/history-log.sh` | запись диалога в `docs/history/` проекта (по флагу) |
 | `scripts/reboot-vps.sh` | перезагрузка VPS |
-| `scripts/systemd/` | юниты `tg-bridge`, `claude-autostart` |
+| `scripts/systemd/` | юниты `tg-bridge`, `claude-autostart`; исключение чата из needrestart |
 | `deploy/` | nginx-сниппет, `.env.example` |
 
 ## Установка / развёртывание
